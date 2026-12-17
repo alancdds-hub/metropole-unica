@@ -15,6 +15,9 @@ Jogo de construção de uma cidade única e enorme (256x256), em 3D com three.js
 - Código dividido em arquivos JS + CSS + `index.html`, sem funções redefinidas.
 - Página `metropole/amostra.html`: quadra de amostra nas eras atual e futura (03b).
 
+### Em andamento
+Etapa 03c (ruas em 3D), branch `etapa-03c-ruas`.
+
 ### Próxima etapa
 **Etapa 04, sistema de pesquisa e eras.** Antes de começar, o usuário precisa aprovar (ou pedir ajustes no) estilo da quadra de amostra; se pedir ajustes, fazer uma etapa 03c só com isso. Ver `ROADMAP.md`.
 
