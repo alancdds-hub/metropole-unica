@@ -2,13 +2,16 @@ function init(s){seed=s;const r=rnd(s);terr=new Uint8Array(T);road=new Uint8Arra
 const blob=(x,y,R,v)=>{for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const X=x+i,Y=y+j;if(X>=0&&Y>=0&&X<N&&Y<N&&i*i+j*j<R*R*(.5+r()*.5)&&terr[Y*N+X]!=1)terr[Y*N+X]=v}};
 const p=r()*6;for(let y=0;y<N;y++){const m=N*.68+Math.sin(y/23+p)*18+Math.sin(y/9)*4;for(let x=0;x<N;x++)if(Math.abs(x-m)<5)terr[y*N+x]=1}
 const spot=(n,R,v)=>{while(n--)blob(r()*N|0,r()*N|0,R,v)};spot(6,9,1);spot(90,8,2);spot(8,8,3);spot(8,8,4);spot(8,8,5);
-blob(N/2-4,N/2-4,8,3);blob(N/2-30,N/2+20,7,4);blob(N/2+10,N/2-35,7,5)}
+blob(N/2-4,N/2-4,8,3);blob(N/2-30,N/2+20,7,4);blob(N/2+10,N/2-35,7,5);
+ev.length=veh.length=0}
 
 const say=t=>$('msg').textContent=t;
 const has=k=>B.some((b,i)=>b[k]&&S.count[i]);
-function near(i,d){const x=i%N,y=i/N|0;let m=0;for(let j=-d;j<=d;j++)for(let k=-d;k<=d;k++){const X=x+k,Y=y+j;if(X>=0&&Y>=0&&X<N&&Y<N)m=Math.max(m,road[Y*N+X])}return m}
+function near(i,d){if(d==2&&bad[i])return 0;const x=i%N,y=i/N|0;let m=0;for(let j=-d;j<=d;j++)for(let k=-d;k<=d;k++){const X=x+k,Y=y+j;if(X>=0&&Y>=0&&X<N&&Y<N)m=Math.max(m,road[Y*N+X])}return m}
 function shore(x,y,s){for(let j=-1;j<=s;j++)for(let i=-1;i<=s;i++)if(terr[(y+j)*N+x+i]==1)return 1}
 function place(id,x,y){const b=B[id],s=b.s;
+const min=cats['Grandes obras'].includes(id)?5000:cats['Especialização'].includes(id)&&!['Fazenda','Depósito comercial','Hotel'].includes(b.name)?500:0;
+if(!free&&S.pop<min)return say('Bloqueado até '+min+' moradores (ou ative o modo livre no painel).');
 if(b.one&&S.count[id])return say(b.name+': só é permitido um.');
 if(money<b.cost)return say('Dinheiro insuficiente: custa §'+b.cost);
 if(x<0||y<0||x+s>N||y+s>N)return;
@@ -28,7 +31,9 @@ const paint=(R,bit)=>{for(let y=Math.max(0,cy-R);y<=Math.min(N-1,cy+R);y++)for(l
 if(b.cov)paint(Math.round(b.r*(1+lvl[a]*.25)),b.cov);if(b.pol)paint(b.pol,64)}dirty=0}
 
 const POP=[0,12,50,180],JOB=[0,8,30,100];
-function tick(){if(dirty)refresh();day++;
+function tick(){if(dirty)refresh();net();econ();
+if(MS[got]&&MS[got][1]()){money+=MS[got][2];say('🏆 Missão concluída: '+MS[got][0]);got++}
+day++;
 let pop=0,cj=0,ij=0,pw=0,wt=0,sw=0,gb=0,up=0,inc=0,tour=0,exp=0,hap=60,spec=0,crime=0;
 S.eff.forEach((n,i)=>{if(!n)return;const b=B[i];pw+=n*(b.pw||0);wt+=n*(b.wt||0);sw+=n*(b.sw||0);gb+=n*(b.gb||0);up+=n*b.up;inc+=n*(b.inc||0);tour+=n*(b.tour||0);exp+=n*(b.exp||0);hap+=b.hap||0;pop+=n*(b.house||0);spec+=b.on||b.need?n:0;crime+=n*(b.crime||0)});
 let roads=0,homes=0,sum=0;const zs=[];
@@ -47,9 +52,12 @@ const ok=l==0||(l==1&&d>1&&(z==3?v&8:v&22))||(l==2&&d>2&&(z==3?v&8&&has('uni'):(
 if(l<3&&ok&&dem[z]>0&&!lack.length){lvl[i]++;dem[z]-=z==1?POP[l+1]-POP[l]:JOB[l+1]-JOB[l]}}
 const rev=Math.round((pop*.5+cj*.7+ij*.8)*tax/9*(has('tax')?1.1:1)+inc+tour*.6+exp*.8),cost=Math.round(up+roads*.08+debt*.01);
 money+=Math.round((rev-cost)/10);redo=1;
-$('hud').innerHTML=`<b>§${money.toLocaleString('pt-BR')}</b><span>${rev-cost>=0?'+':''}${rev-cost}/mês</span><span>👥 ${pop.toLocaleString('pt-BR')}</span><span>${hap>60?'😊':hap>35?'😐':'😠'} ${hap}%</span><span title="Demanda">R ${dem[1]>0?'▲':'▼'} C ${dem[2]>0?'▲':'▼'} I ${dem[3]>0?'▲':'▼'}</span><span>⚡${use}/${pw} 💧${use}/${wt} 🚽${sw} 🗑️${gb}</span>${lack.length?'<b>⚠️ Falta '+lack.join(', ')+'</b>':''}<button onclick="setTax(-1)">−</button>Imposto ${tax}%<button onclick="setTax(1)">+</button><button onclick="save()">Salvar</button><button onclick="load()">Carregar</button><button id="nw" onclick="fresh(this)">Novo mapa</button><button onclick="speed=speed==1?3:speed==3?0:1">${['⏸ Pausado','▶ 1×','','⏩ 3×'][speed]}</button><button onclick="money+=50000;say('Empréstimo de §50.000. Você pagará juros todo mês.');debt+=50000">🏦 Empréstimo</button><span>🚗 trânsito ${jam}%</span>`}
+$('hud').innerHTML=`<b>§${money.toLocaleString('pt-BR')}</b><span>${rev-cost>=0?'+':''}${rev-cost}/mês</span><span>👥 ${pop.toLocaleString('pt-BR')}</span><span>${hap>60?'😊':hap>35?'😐':'😠'} ${hap}%</span><span title="Demanda">R ${dem[1]>0?'▲':'▼'} C ${dem[2]>0?'▲':'▼'} I ${dem[3]>0?'▲':'▼'}</span><span>⚡${use}/${pw} 💧${use}/${wt} 🚽${sw} 🗑️${gb}</span>${lack.length?'<b>⚠️ Falta '+lack.join(', ')+'</b>':''}<button onclick="setTax(-1)">−</button>Imposto ${tax}%<button onclick="setTax(1)">+</button><button onclick="save()">Salvar</button><button onclick="load()">Carregar</button><button id="nw" onclick="fresh(this)">Novo mapa</button><button onclick="speed=speed==1?3:speed==3?0:1">${['⏸ Pausado','▶ 1×','','⏩ 3×'][speed]}</button><button onclick="money+=50000;say('Empréstimo de §50.000. Você pagará juros todo mês.');debt+=50000">🏦 Empréstimo</button><span>🚗 trânsito ${jam}%</span>`;
+if(ov>=128)gd=1;panel();plan()}
 let hudHold=0;$('hud').onpointerdown=()=>hudHold=1;addEventListener('pointerup',()=>setTimeout(()=>hudHold=0,50));
 window.setTax=d=>{tax=Math.max(0,Math.min(20,tax+d));say('Imposto: '+tax+'%')};
-window.save=()=>{const d=[];for(let i=0;i<T;i++)if(road[i]||zone[i]||bld[i])d.push([i,road[i],zone[i],lvl[i],bld[i],anc[i]]);try{localStorage.setItem('metro1',JSON.stringify({seed,money,day,tax,debt,d}));say('Cidade salva neste navegador.')}catch(e){say('Não foi possível salvar neste navegador.')}};
-window.load=()=>{try{const s=JSON.parse(localStorage.getItem('metro1'));init(s.seed);({money,day,tax,debt=0}=s);for(const[i,r,z,l,b,a]of s.d){road[i]=r;zone[i]=z;lvl[i]=l;bld[i]=b;anc[i]=a}refresh();say('Cidade carregada.')}catch(e){say('Nenhuma cidade salva.')}};
-window.fresh=el=>{if(el.dataset.ok){init(Date.now()%1e6+1);refresh()}else{el.dataset.ok=1;say('Toque de novo em “Novo mapa” para apagar a cidade atual (o salvamento é mantido).')}};
+window.save=()=>{const d=[];for(let i=0;i<T;i++)if(road[i]||zone[i]||bld[i])d.push([i,road[i],zone[i],lvl[i],bld[i],anc[i]]);try{localStorage.setItem('metro1',JSON.stringify({seed,money,day,tax,debt,d}));say('Cidade salva neste navegador.')}catch(e){say('Não foi possível salvar neste navegador.')}
+try{localStorage.setItem('metro1x',JSON.stringify({stock,got,free,selling}))}catch(e){}};
+window.load=()=>{try{const s=JSON.parse(localStorage.getItem('metro1'));init(s.seed);({money,day,tax,debt=0}=s);for(const[i,r,z,l,b,a]of s.d){road[i]=r;zone[i]=z;lvl[i]=l;bld[i]=b;anc[i]=a}refresh();say('Cidade carregada.')}catch(e){say('Nenhuma cidade salva.')}
+try{const s=JSON.parse(localStorage.getItem('metro1x'));if(s)({stock,got,free,selling}=s)}catch(e){}};
+window.fresh=()=>{if(Date.now()-armed<5000){armed=0;init(Date.now()%1e6+1);refresh();stock=[0,0,0,0,0,0];got=0;say('Novo mapa criado.')}else{armed=Date.now();say('Clique de novo em “Novo mapa” em até 5 segundos para apagar a cidade atual.')}};

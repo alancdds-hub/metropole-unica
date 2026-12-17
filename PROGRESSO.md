@@ -15,18 +15,17 @@ Jogo de construção de uma cidade única e enorme (256x256), em 3D com three.js
 - Código dividido em 9 arquivos JS + CSS + `index.html`, enviado ao GitHub (repositório copiado e conferido, conteúdo idêntico).
 
 ### Próxima etapa
-**Etapa 01, limpeza do sistema da cidade.** Juntar nas funções originais de `cidade.js` as camadas que `gestao.js` e `servicos.js` redefinem: `tick`, `near`, `place`, `init`, `save`, `load`, `fresh` e `panel`. Manter a ordem de execução de hoje. Não mudar o comportamento do jogo. Branch sugerida: `etapa-01-limpeza-cidade`.
+**Etapa 02, limpeza do sistema gráfico/3D.** Juntar nas funções originais as camadas de `ground`, `build`, `model`, `traffic`, `put` e `rd.render` (`mundo3d.js`, `gestao.js`, `servicos.js`, `visual.js`). Manter a ordem de execução de hoje, sem mudar o comportamento. Branch sugerida: `etapa-02-limpeza-grafica`.
 
 ### Etapas seguintes (ordem sugerida)
-- 02: limpeza do sistema gráfico/3D (`ground`, `build`, `model`, `traffic`, `put`, `rd.render` em `mundo3d.js`, `gestao.js`, `servicos.js`, `visual.js`).
 - 03: mercado com compra de recursos e contratos de entrega com prazo e recompensa.
 - 04: equilíbrio de custos, crescimento e dificuldade.
 - 05: melhorias visuais (prédios mais variados).
 
 ### Pendências e avisos
-- O usuário ainda não confirmou que o jogo abre e roda no navegador depois da divisão em arquivos. Se der tela preta ou erro, corrigir isso antes de qualquer etapa nova.
+- O jogo abre e desenha sem erros num Chromium de teste; falta o usuário confirmar no computador dele. Se der tela preta ou erro, corrigir antes de etapa nova.
 - A branch `limpeza-cidade` no GitHub é um resto de teste (parte do repositório vazio); pode ser apagada.
 - Conector do GitHub: o app "Claude Github MCP Connector" precisa estar instalado na conta `alancdds-hub` para o Claude gravar.
 
 ## Histórico de etapas concluídas
-(nenhuma etapa de código concluída neste fluxo ainda)
+- **01, limpeza do sistema da cidade** (17/12/2026). `tick`, `near`, `place`, `init`, `save`, `load`, `fresh` e `panel` têm agora uma só definição. Testado antes e depois no Chromium, com sorteios fixos: estado igual. Commit anterior à etapa (para voltar): `12e44e5`.

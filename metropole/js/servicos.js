@@ -26,8 +26,5 @@ if(e.t<=0){lvl[e.i]=e.c?lvl[e.i]-1:0;ev.splice(n,1);redo=1;say(e.c?'Crime sem at
 else{const f=.8+Math.random()*.4;put(fm,e.i%N-H2+.5,[0,1,2.4,6][lvl[e.i]],(e.i/N|0)-H2+.5,1.2*f,2*f,1.2*f,e.c?'#8a5cff':'#ff7a18')}}
 done(vm);done(fm)}
 const traffic1=traffic;traffic=dt=>{traffic1(dt);life(dt)};
-const tick1=tick;tick=()=>{tick1();plan()};
-const init0=init;init=s=>{init0(s);ev.length=veh.length=0};
-const panel0=panel;panel=()=>{panel0();$('info').innerHTML+='<br><b>Cidade agora</b><br>'+Math.floor(hour)+'h · '+staff+'% com caminho até um emprego<br>'+ev.length+' ocorrência(s), tecla O'};
 const render0=rd.render.bind(rd);rd.render=(a,b)=>{const l=.4+.6*Math.max(0,Math.min(1,Math.sin((hour-5)/15*PI)*2));sun.intensity=.75*l;sc.background.setRGB(.62*l,.81*l,.91*l);sc.fog.color.copy(sc.background);render0(a,b)};
 addEventListener('keydown',e=>{if(e.key.toLowerCase()=='o'&&ev.length){tx=ev[0].i%N-H2;tz=(ev[0].i/N|0)-H2;dist=22}});
