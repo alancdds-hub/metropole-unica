@@ -6,11 +6,11 @@ Cada etapa cabe em uma conversa; se ficar grande, dividir (03a, 03b...). Toda et
 - 01: limpeza do sistema da cidade.
 - 02: limpeza do sistema gráfico/3D.
 - 03a: luz, céu, paleta, reflexo, brilho e tilt-shift.
+- 03b: quadra de amostra nas eras atual e futura (`metropole/amostra.html`), aguardando aprovação do estilo.
 
 ## Fase visual e eras
-- **03b (próxima): quadra de amostra** na era atual e na futura, para aprovar o estilo.
-- 04: sistema de pesquisa e eras.
-- 05: prédios residenciais, comerciais e industriais, com várias versões por nível e era.
+- 04 (próxima): sistema de pesquisa e eras.
+- 05: prédios residenciais, comerciais e industriais, com várias versões por nível e era (usar a amostra como referência).
 - 06: serviços, especializações, grandes obras e desastres.
 - 07: ruas, cruzamentos, veículos e trens, de cada era.
 - 08: terreno, água, vegetação, partículas e vida na cidade.
