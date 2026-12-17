@@ -7,13 +7,15 @@ Cada etapa cabe em uma conversa; se ficar grande, dividir (03a, 03b...). Toda et
 - 02: limpeza do sistema gráfico/3D.
 - 03a: luz, céu, paleta, reflexo, brilho e tilt-shift.
 - 03b: quadra de amostra nas eras atual e futura (`metropole/amostra.html`), aguardando aprovação do estilo.
+- 03c: ruas em 3D no jogo.
 
 ## Fase visual e eras
-- 04 (próxima): sistema de pesquisa e eras.
+- 03d (em andamento): casas, prédios, comércio, indústrias e terreno com mais detalhes e variações (partes no `PROGRESSO.md`).
+- 04: sistema de pesquisa e eras.
 - 05: prédios residenciais, comerciais e industriais, com várias versões por nível e era (usar a amostra como referência).
 - 06: serviços, especializações, grandes obras e desastres.
-- 07: ruas, cruzamentos, veículos e trens, de cada era.
-- 08: terreno, água, vegetação, partículas e vida na cidade.
+- 07: ruas e veículos das próximas eras, trens.
+- 08: partículas e vida na cidade.
 - 09: interface, ícones próprios e mapas de dados.
 - 10: desempenho e acabamento geral.
 
