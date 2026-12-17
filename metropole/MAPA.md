@@ -22,7 +22,4 @@ Estrutura da página: `index.html`. Aparência dos menus: `css/estilo.css`.
 3. Cada função tem uma só definição. As de `mundo3d.js` usam objetos criados em arquivos posteriores (ex.: `win`, `lamp`, `flow`, `hour`), o que funciona porque só rodam depois de tudo carregado.
 4. Ao criar ou mover um arquivo, atualizar `index.html` e este mapa.
 
-## Próximas etapas
-- Mercado com compra de recursos e contratos com prazo.
-- Equilíbrio de custos, crescimento e dificuldade.
-- Melhorias visuais.
+Próximas etapas: ver `ROADMAP.md`. Direção de arte: ver `GDD.md`.

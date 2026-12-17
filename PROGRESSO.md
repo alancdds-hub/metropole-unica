@@ -1,9 +1,9 @@
 # Metrópole Única: progresso
 
-As regras de trabalho estão em `REGRAS.md`.
+As regras de trabalho estão em `REGRAS.md`, o desenho do jogo em `GDD.md` e a ordem das etapas em `ROADMAP.md`.
 
 ## Estado do projeto
-Jogo de construção de uma cidade única e enorme (256x256), em 3D com three.js r128, inspirado no gênero SimCity, com nome e visual próprios. Usuário joga no computador, abrindo `metropole/index.html` no navegador (precisa de internet).
+Jogo de construção de uma cidade única e enorme (256x256), em 3D com three.js r128, futurista, inspirado no gênero SimCity, com nome e visual próprios. Usuário joga no computador, abrindo `metropole/index.html` no navegador (precisa de internet).
 
 ### Feito
 - Mapa único, vias, zonas R/C/I, serviços, especializações, grandes obras, desastres, empréstimo, mapas de dados.
@@ -15,11 +15,7 @@ Jogo de construção de uma cidade única e enorme (256x256), em 3D com three.js
 - Código dividido em 9 arquivos JS + CSS + `index.html`, sem funções redefinidas.
 
 ### Próxima etapa
-**Etapa 03, mercado.** Compra de recursos e contratos de entrega com prazo e recompensa. Branch sugerida: `etapa-03-mercado`.
-
-### Etapas seguintes (ordem sugerida)
-- 04: equilíbrio de custos, crescimento e dificuldade.
-- 05: melhorias visuais (prédios mais variados).
+**Etapa 03, base visual futurista.** Paleta, luz, céu, sombras, materiais com reflexo, bloom, tilt-shift e uma quadra de amostra para o usuário aprovar o estilo. Seguir o `GDD.md`. Branch sugerida: `etapa-03-base-visual`.
 
 ### Pendências e avisos
 - O jogo carrega e roda sem erros num Chromium de teste; falta o usuário confirmar no computador dele. Se der tela preta ou erro, corrigir antes de etapa nova.
