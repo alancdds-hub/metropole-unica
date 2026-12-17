@@ -14,6 +14,9 @@ Jogo de construção de uma cidade única e enorme (256x256), em 3D com three.js
 - Rotina dos moradores (casa e trabalho), caminhões de lixo, bombeiros e polícia, incêndios e crimes.
 - Código dividido em 9 arquivos JS + CSS + `index.html`, enviado ao GitHub (repositório copiado e conferido, conteúdo idêntico).
 
+## Em andamento
+Etapa 02, limpeza do sistema gráfico/3D. Branch: `etapa-02-limpeza-grafica`.
+
 ### Próxima etapa
 **Etapa 02, limpeza do sistema gráfico/3D.** Juntar nas funções originais as camadas de `ground`, `build`, `model`, `traffic`, `put` e `rd.render` (`mundo3d.js`, `gestao.js`, `servicos.js`, `visual.js`). Manter a ordem de execução de hoje, sem mudar o comportamento. Branch sugerida: `etapa-02-limpeza-grafica`.
 
