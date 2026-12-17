@@ -17,6 +17,9 @@ Jogo de construção de cidade em 3D. Abrir `index.html` no navegador (precisa d
 
 Estrutura da página: `index.html`. Aparência dos menus: `css/estilo.css`.
 
+## Amostra de estilo (separada do jogo)
+`amostra.html` + `js/amostra.js` (37 KB): duas quadras 12x12 em maquete, era atual e era futura, com dia/entardecer/noite, carros, pessoas, drones, trilho suspenso e miniatura. Não usa nenhum arquivo do jogo; serve de referência de materiais, fachadas (texturas em canvas) e volumes para as etapas 05 a 08. Funções reaproveitáveis: `fachada`/`parede` (texturas de janela com mapa de luz), `volume`, `telhado`, `torre`, `terracos`, `carro`, `ciclo` (trajeto dos veículos).
+
 ## Como alterar
 1. Ler este mapa e abrir só os arquivos ligados à mudança.
 2. A ordem dos scripts importa: eles compartilham o escopo global.
