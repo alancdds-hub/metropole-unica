@@ -13,8 +13,9 @@ Jogo de construção de cidade em 3D. Abrir `index.html` no navegador (precisa d
 | 7 | `js/servicos.js` | Relógio, ida ao trabalho, caminhões, incêndios e crimes (plan, life) | 3 KB |
 | 8 | `js/visual.js` | Sombras, texturas e malhas de janelas, água, postes e árvores | 2 KB |
 | 9 | `js/luz.js` | Céu e sol por hora, paleta do terreno, reflexo, brilho e tilt-shift (tecla O) | 3 KB |
-| 10 | `js/ruas.js` | Ruas em 3D (asfalto, calçadas, meio-fio, canteiros, árvores, poças de luz) e formato dos veículos e postes. Refaz sozinho quando `road` muda | 8 KB |
-| 11 | `js/main.js` | Inicialização (carregar por último) | 1 KB |
+| 10 | `js/ruas.js` | Ruas em 3D e formato dos veículos e postes. Refaz sozinho quando `road` muda | 8 KB |
+| 11 | `js/predios.js` | Casas (residencial nível 1): 6 formatos x 2 paletas (`CASAS`, `casa`, chamada por `build`) | 5 KB |
+| 12 | `js/main.js` | Inicialização (carregar por último) | 1 KB |
 
 Estrutura da página: `index.html`. Aparência dos menus: `css/estilo.css`.
 
@@ -24,7 +25,7 @@ Estrutura da página: `index.html`. Aparência dos menus: `css/estilo.css`.
 ## Como alterar
 1. Ler este mapa e abrir só os arquivos ligados à mudança.
 2. A ordem dos scripts importa: eles compartilham o escopo global.
-3. Cada função tem uma só definição. As de `mundo3d.js` usam objetos criados em arquivos posteriores (ex.: `win`, `lamp`, `flow`, `hour`), o que funciona porque só rodam depois de tudo carregado.
+3. Cada função tem uma só definição. As de `mundo3d.js` usam objetos criados em arquivos posteriores (ex.: `win`, `lamp`, `flow`, `hour`, `casa`), o que funciona porque só rodam depois de tudo carregado.
 4. Ao criar ou mover um arquivo, atualizar `index.html` e este mapa.
 
 Próximas etapas: ver `ROADMAP.md`. Direção de arte: ver `GDD.md`.
