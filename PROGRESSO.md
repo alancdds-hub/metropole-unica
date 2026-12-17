@@ -2,6 +2,23 @@
 
 As regras de trabalho estão em `REGRAS.md`, o desenho do jogo em `GDD.md` e a ordem das etapas em `ROADMAP.md`.
 
+## Em andamento
+**Etapa S, segurança do código** (17/12/2026, pedida pelo usuário depois da análise de riscos). Commit anterior (para voltar): `239e8e6`. Se esta seção tiver mais de 3 horas e nenhum commit novo, a conversa foi abandonada: continue pela primeira parte sem [x].
+- [ ] S1: laço de desenho à prova de erro, erro visível na tela, three.js reserva, testes automáticos em `teste/`.
+- [ ] S2: desempenho: recriar a cidade só quando muda, casas simples quando longe, efeitos e sombras desligam sozinhos se o jogo ficar lento.
+- [ ] S3: salvamento seguro (`js/salvar.js`): abre a cidade salva, autosave, backup, versão, exportar e importar.
+- [ ] S4: regras e documentos novos (REGRAS, README, GDD, ROADMAP).
+Depois da S4, apagar esta seção e seguir com a "Próxima etapa".
+
+## A testar pelo usuário
+Marque [x] quando aprovar; o Claude anota aqui tudo o que pedir para testar.
+- [ ] 03a luz e efeitos: o brilho (bloom) à noite ainda estoura as janelas?
+- [ ] 03b: aprovar o estilo de `metropole/amostra.html`.
+- [ ] 03c ruas 3D e 03d casas: abrir `metropole/index.html`, conferir ruas e casas e ver se roda fluido numa cidade grande.
+
+## Como voltar atrás
+Para desfazer uma etapa: ler cada arquivo alterado no "commit anterior" (`get_file_contents` com `ref` = hash) e regravar todos na `main` num único commit, anotando aqui "reverte etapa X".
+
 ## Estado do projeto
 Jogo de construção de uma cidade única e enorme (256x256), em 3D com three.js r128, futurista, inspirado no gênero SimCity, com nome e visual próprios. Usuário joga no computador, abrindo `metropole/index.html` no navegador (precisa de internet).
 
