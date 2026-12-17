@@ -13,7 +13,8 @@ Jogo de construção de cidade em 3D. Abrir `index.html` no navegador (precisa d
 | 7 | `js/servicos.js` | Relógio, ida ao trabalho, caminhões, incêndios e crimes (plan, life) | 3 KB |
 | 8 | `js/visual.js` | Sombras, texturas e malhas de janelas, água, postes e árvores | 2 KB |
 | 9 | `js/luz.js` | Céu e sol por hora, paleta do terreno, reflexo, brilho e tilt-shift (tecla O) | 3 KB |
-| 10 | `js/main.js` | Inicialização (carregar por último) | 1 KB |
+| 10 | `js/ruas.js` | Ruas em 3D (asfalto, calçadas, meio-fio, canteiros, árvores, poças de luz) e formato dos veículos e postes. Refaz sozinho quando `road` muda | 8 KB |
+| 11 | `js/main.js` | Inicialização (carregar por último) | 1 KB |
 
 Estrutura da página: `index.html`. Aparência dos menus: `css/estilo.css`.
 
