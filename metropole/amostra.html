@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metrópole Única: quadra de amostra</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#141d36;font:13px system-ui,sans-serif;color:#eef2f8}
+canvas{display:block;width:100%;height:100%}
+.bar{position:fixed;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:6px;background:#10182ccc;border:1px solid #ffffff30;border-radius:10px;backdrop-filter:blur(6px);flex-wrap:wrap;justify-content:center;max-width:96vw}
+#cima{top:10px}#baixo{bottom:10px}
+button{font:inherit;color:inherit;background:#ffffff14;border:1px solid #ffffff30;border-radius:7px;padding:6px 11px;cursor:pointer}
+button:hover{background:#ffffff30}
+#info{position:fixed;left:12px;bottom:12px;opacity:.7;font-size:12px;line-height:1.5}
+@media(max-width:700px){#info{display:none}}
+</style></head><body>
+<canvas id="c" aria-label="Quadras de amostra: era atual e era futura"></canvas>
+<div class="bar" id="cima"><button data-v="2">Era atual</button><button data-v="1">As duas</button><button data-v="3">Era futura</button></div>
+<div class="bar" id="baixo"><button data-h="12">Dia</button><button data-h="18.3">Entardecer</button><button data-h="22">Noite</button><button data-fx="1">Miniatura (O)</button><button data-g="1">Girar (R)</button></div>
+<div id="info">Arraste: girar · Roda: zoom · Botão direito: inclinar<br>Esta página é só uma amostra de estilo; o jogo continua em index.html.</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/amostra.js"></script>
+</body></html>
