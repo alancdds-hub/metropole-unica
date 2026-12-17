@@ -14,6 +14,9 @@ Jogo de construção de uma cidade única e enorme (256x256), em 3D com three.js
 - Rotina dos moradores (casa e trabalho), caminhões de lixo, bombeiros e polícia, incêndios e crimes.
 - Código dividido em arquivos JS + CSS + `index.html`, sem funções redefinidas.
 
+### Em andamento
+**Etapa 03b, quadra de amostra.** Branch: `etapa-03b-quadra`. Commit da `main` anterior à etapa (para voltar): `383fc71`. Detalhes em `ANDAMENTO.md` na branch.
+
 ### Próxima etapa
 **Etapa 03b, quadra de amostra.** Uma quadra na era atual e outra na futura, com materiais e volumes do `GDD.md`, para o usuário aprovar o estilo. Branch sugerida: `etapa-03b-quadra`.
 
