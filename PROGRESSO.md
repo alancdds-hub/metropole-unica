@@ -1,18 +1,6 @@
-# Metrópole Única: progresso e regras de trabalho
+# Metrópole Única: progresso
 
-Leia este arquivo primeiro, depois `metropole/MAPA.md`. Não abra mais nada antes disso.
-
-## Regras para o Claude (valem em toda conversa)
-1. **Uma etapa por conversa.** Faça só a etapa marcada em "Próxima etapa". Se terminar, pare e avise; não comece a seguinte.
-2. **Ler pouco.** Use o `MAPA.md` para decidir quais arquivos abrir e abra só esses.
-3. **Uma branch por etapa**, criada a partir da `main`, com o nome `etapa-NN-assunto`. Nunca grave código do jogo direto na `main`.
-4. **Antes de gravar**, confira o código com um teste simulado (sintaxe e carregamento em ordem). Diga com clareza o que foi testado e o que não foi: o Claude não vê o jogo na tela.
-5. **Ao fechar a etapa**, na mesma branch: atualize este arquivo ("Feito", "Próxima etapa", "Pendências") e o `MAPA.md` se algum arquivo mudou.
-6. **Quem junta é o usuário.** O Claude não faz merge na `main`; diz o nome da branch e o que testar.
-7. Os arquivos são densos e dependem da ordem dos scripts (escopo global). Antes de mudar uma função, procure o nome dela em todos os arquivos, pois muitas são redefinidas depois.
-
-## Como abrir uma conversa nova
-O usuário cola: `Repositório alancdds-hub/metropole-unica. Leia PROGRESSO.md e faça a próxima etapa.`
+As regras de trabalho estão em `REGRAS.md`.
 
 ## Estado do projeto
 Jogo de construção de uma cidade única e enorme (256x256), em 3D com three.js r128, inspirado no gênero SimCity, com nome e visual próprios. Usuário joga no computador, abrindo `metropole/index.html` no navegador (precisa de internet).
