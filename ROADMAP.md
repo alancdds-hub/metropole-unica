@@ -5,9 +5,10 @@ Cada etapa cabe em uma conversa; se ficar grande, dividir (03a, 03b...). Toda et
 ## Feito
 - 01: limpeza do sistema da cidade.
 - 02: limpeza do sistema gráfico/3D.
+- 03a: luz, céu, paleta, reflexo, brilho e tilt-shift.
 
 ## Fase visual e eras
-- **03 (próxima): base visual.** Paleta, luz, céu, sombras, materiais com reflexo, bloom, tilt-shift e uma quadra de amostra na era atual e na futura, para aprovar o estilo.
+- **03b (próxima): quadra de amostra** na era atual e na futura, para aprovar o estilo.
 - 04: sistema de pesquisa e eras.
 - 05: prédios residenciais, comerciais e industriais, com várias versões por nível e era.
 - 06: serviços, especializações, grandes obras e desastres.
