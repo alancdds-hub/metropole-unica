@@ -25,6 +25,4 @@ for(let n=ev.length;n--;){const e=ev[n];if(!lvl[e.i]){ev.splice(n,1);continue}e.
 if(e.t<=0){lvl[e.i]=e.c?lvl[e.i]-1:0;ev.splice(n,1);redo=1;say(e.c?'Crime sem atendimento: o imóvel desvalorizou.':'Incêndio sem atendimento: construção perdida.')}
 else{const f=.8+Math.random()*.4;put(fm,e.i%N-H2+.5,[0,1,2.4,6][lvl[e.i]],(e.i/N|0)-H2+.5,1.2*f,2*f,1.2*f,e.c?'#8a5cff':'#ff7a18')}}
 done(vm);done(fm)}
-const traffic1=traffic;traffic=dt=>{traffic1(dt);life(dt)};
-const render0=rd.render.bind(rd);rd.render=(a,b)=>{const l=.4+.6*Math.max(0,Math.min(1,Math.sin((hour-5)/15*PI)*2));sun.intensity=.75*l;sc.background.setRGB(.62*l,.81*l,.91*l);sc.fog.color.copy(sc.background);render0(a,b)};
 addEventListener('keydown',e=>{if(e.key.toLowerCase()=='o'&&ev.length){tx=ev[0].i%N-H2;tz=(ev[0].i/N|0)-H2;dist=22}});

@@ -30,17 +30,15 @@ $('info').innerHTML=(speed?'':'<b>Jogo pausado</b><br>')+'<b>Missões</b><br>'+(
 +'<br><b>Cidade agora</b><br>'+Math.floor(hour)+'h · '+staff+'% com caminho até um emprego<br>'+ev.length+' ocorrência(s), tecla O'}
 $('bs').onclick=()=>{selling=!selling;panel()};$('bf').onclick=()=>{free=!free;panel()};
 fixed.Mapas.push(['o128','🚱 Falta de serviços básicos'],['o256','🚗 Trânsito por rua']);
-const ground0=ground;ground=()=>{ground0();if(ov!=256)return;for(let i=0;i<T;i++)if(road[i]){let f=0;for(const k of[i,i-1,i+1,i-N,i+N])f+=flow[k]||0;f/=road[i]*road[i];q.fillStyle=f>150?'#e33':f>50?'#fb0':'#3c5';q.fillRect(i%N*4,(i/N|0)*4,4,4)}tex.needsUpdate=true};
-const model0=model;model=a=>{model0(a);const b=B[bld[a]-1],x=a%N-H2+b.s/2,z=(a/N|0)-H2+b.s/2;for(let k=0;k<lvl[a];k++){const px=x+(k?-.32:.32)*b.s,pz=z-.32*b.s;put(box,px,0,pz,b.s*.3,.8,b.s*.3,b.col);put(roof,px,.8,pz,b.s*.3,.4,b.s*.3,'#2f7f8f')}};
 const bus=inst(up1(new V.BoxGeometry(.7,.3,.3)),80);meshes.pop();const rail=inst(up1(new V.BoxGeometry(1,1,1)),300);meshes.pop();
 const buses=[];let along=0;
-const traffic0=traffic;traffic=dt=>{traffic0(dt);const want=roadsL.length?Math.min(80,Math.ceil(2*(eff('Garagem de ônibus')*4+eff('Estação de bonde')*3+eff('Parada de ônibus')/2))):0;
+function transit(dt){const want=roadsL.length?Math.min(80,Math.ceil(2*(eff('Garagem de ônibus')*4+eff('Estação de bonde')*3+eff('Parada de ônibus')/2))):0;
 while(buses.length<want){const i=roadsL[Math.random()*roadsL.length|0];buses.push({i,p:i,n:i,t:1})}buses.length=want;bus.n=0;rail.n=0;
 for(const b of buses){b.t+=dt*1.4*(speed?1:0);if(b.t>=1){b.t=0;b.p=b.i;b.i=road[b.n]?b.n:roadsL[Math.random()*roadsL.length|0];const o=[b.i-1,b.i+1,b.i-N,b.i+N].filter(k=>road[k]),f=o.filter(k=>k!=b.p),l=f.length?f:o;b.n=l.length?l[Math.random()*l.length|0]:b.i}
 const x=b.i%N,y=b.i/N|0,dx=b.n%N-x,dz=(b.n/N|0)-y;put(bus,x+dx*b.t-H2+.5-dz*.22,.04,y+dz*b.t-H2+.5+dx*.22,1,1,1,'#ff8a1f',dz?PI/2:0)}
 let total=0;const seg=[];for(let k=1;k<stations.length;k++){const[ax,az]=stations[k-1],[bx,bz]=stations[k],l=Math.hypot(bx-ax,bz-az),r=-Math.atan2(bz-az,bx-ax);seg.push({ax,az,bx,bz,l,r});total+=l;put(rail,(ax+bx)/2,3,(az+bz)/2,l,.12,.3,'#555',r)}
 if(total){along=(along+dt*12*(speed?1:0))%(total*2);const head=along>total?total*2-along:along;for(let c=0;c<4;c++){let d=Math.max(0,head-c*1.3);for(const s of seg){if(d<=s.l){const t=d/s.l;put(rail,s.ax+(s.bx-s.ax)*t,3.1,s.az+(s.bz-s.az)*t,1.2,.6,.55,c?'#dde':'#d33',s.r);break}d-=s.l}}}
-done(bus);done(rail)};
+done(bus);done(rail)}
 addEventListener('keydown',e=>{const k=e.key.toLowerCase(),t={1:['r1','Vias'],2:['r2','Vias'],3:['r3','Vias'],z:['z1','Zonas'],x:['z2','Zonas'],c:['z3','Zonas'],b:['del','Vias'],g:['amp','Vias'],v:['look','Vias'],m:['move','Vias'],escape:['look','Vias']}[k];
 if(e.ctrlKey||e.metaKey)return;if(t){[tool,cat]=t;start=null;menu()}if(k==' '){e.preventDefault();document.activeElement.blur();speed=speed?0:1;panel()}if(k=='h')side.hidden=!side.hidden});
 const up0=cv.onpointerup;cv.onpointerup=e=>{up0(e);if(tool!='look'||e.button)return;const[x,y]=cell(e),m=inside(x,y)?bad[y*N+x]:0;if(m)$('msg').textContent+=' · Falta: '+['energia','água','esgoto','lixo'].filter((_,k)=>m>>k&1).join(', ')};

@@ -3,18 +3,27 @@ const rd=new V.WebGLRenderer({canvas:cv,antialias:true}),sc=new V.Scene(),cam=ne
 sc.background=new V.Color();sc.fog=new V.Fog(0,120,380);
 const sun=new V.DirectionalLight('#fff0cc',.7);sun.position.set(60,100,30);sc.add(sun,new V.HemisphereLight('#fff','#465a46',.7));
 const TC=['#86b56a','#3f93c4','#6a9c55','#55564f','#b8845a','#83689a'],ZC=['','#4caf50','#3f7fd9','#e0b020'];
-const tc=document.createElement('canvas');tc.width=tc.height=N*4;const q=tc.getContext('2d'),tex=new V.CanvasTexture(tc);tex.magFilter=V.NearestFilter;
+const tc=document.createElement('canvas');tc.width=tc.height=N*8;const q=tc.getContext('2d'),tex=new V.CanvasTexture(tc);q.setTransform(2,0,0,2,0,0);tex.magFilter=V.LinearFilter;tex.anisotropy=8;
 const flat=(w,h)=>new V.PlaneGeometry(w,h).rotateX(-PI/2);
 sc.add(new V.Mesh(flat(N,N),new V.MeshLambertMaterial({map:tex})));
 function ground(){for(let i=0;i<T;i++){const x=i%N*4,y=(i/N|0)*4,r=road[i],z=zone[i];
 q.fillStyle=r?['','#a98e68','#687076','#343b41'][r]:TC[terr[i]];q.fillRect(x,y,4,4);
 if(r==3){q.fillStyle='#f2d15c';q.fillRect(x+1,y+1,2,2)}else if(z){q.globalAlpha=.5;q.fillStyle=ZC[z];q.fillRect(x,y,4,4);q.globalAlpha=1}
-if(ov&&cov[i]&ov){q.fillStyle=ov==64?'#b0209099':'#ffe60088';q.fillRect(x,y,4,4)}}tex.needsUpdate=true}
+if(ov&&cov[i]&ov){q.fillStyle=ov==64?'#b0209099':'#ffe60088';q.fillRect(x,y,4,4)}}
+// mapa de trânsito
+if(ov==256)for(let i=0;i<T;i++)if(road[i]){let f=0;for(const k of[i,i-1,i+1,i-N,i+N])f+=flow[k]||0;f/=road[i]*road[i];q.fillStyle=f>150?'#e33':f>50?'#fb0':'#3c5';q.fillRect(i%N*4,(i/N|0)*4,4,4)}
+// detalhes das ruas e margens (só no mapa normal)
+if(!ov)for(let i=0;i<T;i++){const x=i%N*4,y=(i/N|0)*4,r=road[i],h=i*7919%101,E=[[i-N,x,y,4,.6],[i+N,x,y+3.4,4,.6],[i-1,x,y,.6,4],[i+1,x+3.4,y,.6,4]];
+if(r){q.fillStyle=['','#a98e68','#6b7076','#3a3f45'][r];q.fillRect(x,y,4,4);if(r>1){q.fillStyle='#c4c2b8';for(const[n,...a]of E)if(!road[n])q.fillRect(...a);q.fillStyle=r==3?'#f2c84b':'#e6e6e6';if(road[i-1]||road[i+1])q.fillRect(x+.8,y+1.85,2.4,.3);if(road[i-N]||road[i+N])q.fillRect(x+1.85,y+.8,.3,2.4)}}
+else if(terr[i]!=1){q.fillStyle='#d9c98c';for(const[n,...a]of E)if(terr[n]==1)q.fillRect(...a);q.fillStyle=h%2?'#ffffff1c':'#00000018';q.fillRect(x+h%3,y+h*3%3,1.5,1.5);q.fillRect(x+h*7%3,y+h%2*2,1,1)}}
+tex.needsUpdate=true}
 const D=new V.Object3D(),C=new V.Color(),meshes=[];
 function inst(geo,max){const m=new V.InstancedMesh(geo,new V.MeshLambertMaterial(),max);m.setColorAt(0,C);m.max=max;m.n=0;m.frustumCulled=false;sc.add(m);meshes.push(m);return m}
 const up1=g=>g.translate(0,.5,0);
 const box=inst(up1(new V.BoxGeometry(1,1,1)),60000),roof=inst(up1(new V.ConeGeometry(.71,1,4).rotateY(PI/4)),20000),cyl=inst(up1(new V.CylinderGeometry(.5,.5,1,10)),8000),cone=inst(up1(new V.ConeGeometry(.5,1,6)),30000),ball=inst(up1(new V.SphereGeometry(.5,10,8)),8000),cars=inst(up1(new V.BoxGeometry(.34,.16,.18)),600);
-function put(m,x,y,z,sx,sy,sz,col,ry=0){if(m.n>=m.max)return;D.position.set(x,y,z);D.scale.set(sx,sy,sz);D.rotation.set(0,ry,0);D.updateMatrix();m.setMatrixAt(m.n,D.matrix);m.setColorAt(m.n++,C.set(col))}
+function putRaw(m,x,y,z,sx,sy,sz,col,ry=0){if(m.n>=m.max)return;D.position.set(x,y,z);D.scale.set(sx,sy,sz);D.rotation.set(0,ry,0);D.updateMatrix();m.setMatrixAt(m.n,D.matrix);m.setColorAt(m.n++,C.set(col))}
+// caixas grandes viram prédio com janelas; as altas ganham cobertura
+function put(m,x,y,z,sx,sy,sz,col,ry){if(m!==box||sy<.35||sx<.4||sz<.3)return putRaw(m,x,y,z,sx,sy,sz,col,ry);putRaw(win,x,y,z,sx,sy,sz,col,ry);if(sy>1.2){putRaw(box,x,y+sy,z,sx*1.07,.07,sz*1.07,'#e8e8e2');putRaw(box,x+sx*.18,y+sy,z-sz*.15,sx*.3,.25,sz*.25,'#87929b')}}
 function done(m){m.count=m.n;m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=true}
 const icons=new V.Group(),mats={};sc.add(icons);
 function icon(t){if(!mats[t]){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.font='48px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,32,36);mats[t]=new V.SpriteMaterial({map:new V.CanvasTexture(c)})}return new V.Sprite(mats[t])}
@@ -34,7 +43,8 @@ else if(/Aeroporto/.test(n)){P(box,0,.1,.22,s*.92,.08,s*.16,'#333');P(box,0,0,-.
 else if(/carvão|óleo|Refinaria|Incinerador|Mina|eletr|Porto/i.test(n)){P(box,0,0,.12,s*.8,1,s*.5);for(let k=0;k<s-1;k++)P(cyl,-.3+k*.25,0,-.25,.35,2.6,.35,'#a44');top=3.2}
 else{const h=.5+s*.35;P(box,0,0,0,s*.72,h,s*.6);P(roof,0,h,0,s*.72,.6,s*.6,'#9a4b3c')}
 for(let k=0;k<lvl[a];k++)P(box,k?.36:-.36,0,.36,s*.2,1.4+k*.5,s*.2,'#f2b33d');
-const sp=icon(b.ic);sp.position.set(x,top+1,z);sp.scale.set(1.3,1.3,1);icons.add(sp)}
+const sp=icon(b.ic);sp.position.set(x,top+1,z);sp.scale.set(1.3,1.3,1);icons.add(sp);
+for(let k=0;k<lvl[a];k++){const px=x+(k?-.32:.32)*b.s,pz=z-.32*b.s;put(box,px,0,pz,b.s*.3,.8,b.s*.3,b.col);put(roof,px,.8,pz,b.s*.3,.4,b.s*.3,'#2f7f8f')}}
 let roadsL=[];
 function build(){meshes.forEach(m=>{if(m!=cars)m.n=0});icons.clear();roadsL=[];
 for(let i=0;i<T;i++){const x=i%N-H2+.5,z=(i/N|0)-H2+.5,l=lvl[i],t=zone[i],h=(i*7919%101)/101;
@@ -46,8 +56,20 @@ else if(t==2){const y=l==1?.5:l==2?1.4+h:3+h*4;put(box,x,0,z,.8,y,.8,['#7fb6e0',
 else{put(box,x,0,z,.85,.3+l*.2,.7,l==3?'#eef2f2':'#b9995a');if(l<3)put(cyl,x+.2,0,z-.2,.18,.8+l*.4,.18,'#765');else put(ball,x,.7,z,.5,.4,.5,'#8cd')}}
 else if(terr[i]==2)put(cone,x+h*.3-.15,0,z,.7,.7+h,.7,h>.5?'#2e6e35':'#3d8440');
 else if(terr[i]>2&&i%3==0)put(ball,x,-.1,z,.5,.35,.5,TC[terr[i]])}
-meshes.forEach(m=>{if(m!=cars)done(m)})}
+meshes.forEach(m=>{if(m!=cars)done(m)});
+post.n=lamp.n=water.n=0;for(let i=0;i<T;i++){const x=i%N-H2+.5,z=(i/N|0)-H2+.5;
+if(road[i]>1&&(i%N+(i/N|0))%3==0){put(post,x+.42,0,z+.42,.05,.7,.05,'#444c55');put(lamp,x+.42,.74,z+.42,.14,.14,.14,'#ffe29a')}
+else if(terr[i]==1&&!road[i])put(water,x,.015,z,1,1,1,'#ffffff');
+else if(zone[i]==1&&lvl[i]==1)put(cone,x+.36,0,z-.32,.28,.5,.28,'#3f8f45')}
+done(post);done(lamp);done(water);done(cone)}
 const car=[];
 function traffic(dt){const want=Math.min(60,roadsL.length/12|0);while(car.length<want){const i=roadsL[Math.random()*roadsL.length|0];car.push({i,p:i,n:i,t:1})}car.length=want;cars.n=0;
 for(const c of car){c.t+=dt*(jam>70?.8:2.2)*speed**.5*(speed?1:0);if(c.t>=1){c.t=0;c.p=c.i;c.i=c.n;const o=[c.i-1,c.i+1,c.i-N,c.i+N].filter(k=>road[k]),f=o.filter(k=>k!=c.p);c.n=(f.length?f:o)[Math.random()*(f.length||o.length)|0]??c.i;if(!road[c.i])c.i=c.n=roadsL[Math.random()*roadsL.length|0]}
-const a=c.i%N,b=c.i/N|0,dx=c.n%N-a,dz=(c.n/N|0)-b;put(cars,a+dx*c.t-H2+.5-dz*.2,.02,b+dz*c.t-H2+.5+dx*.2,1,1,1,['#e33','#fff','#fc3','#36c','#222'][c.i%5],dz?PI/2:0)}done(cars)}
+const a=c.i%N,b=c.i/N|0,dx=c.n%N-a,dz=(c.n/N|0)-b;put(cars,a+dx*c.t-H2+.5-dz*.2,.02,b+dz*c.t-H2+.5+dx*.2,1,1,1,['#e33','#fff','#fc3','#36c','#222'][c.i%5],dz?PI/2:0)}done(cars);transit(dt);life(dt)}
+// luz conforme a hora do dia, aplicada a cada quadro
+const render0=rd.render.bind(rd);rd.render=(a,b)=>{const lit=Math.max(0,Math.min(1,Math.sin((hour-5)/15*PI)*2)),l=.4+.6*lit,s=Math.round(Math.min(120,dist*1.2)),c=sun.shadow.camera;
+hemi.intensity=.3+.3*lit;win.material.emissiveIntensity=1-lit;lamp.material.color.setScalar(1-.6*lit);sun.color.setHSL(.1,.9,hour<8||hour>17?.68:.92);
+sun.position.set(tx+Math.sin((hour-12)/7)*60,55,tz+30);sun.target.position.set(tx,0,tz);
+if(c.right!=s){c.left=c.bottom=-s;c.right=c.top=s;c.far=250;c.updateProjectionMatrix()}
+wtex.offset.x=performance.now()/9000%1;
+sun.intensity=.75*l;sc.background.setRGB(.62*l,.81*l,.91*l);sc.fog.color.copy(sc.background);render0(a,b)};
