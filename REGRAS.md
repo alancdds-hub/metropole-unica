@@ -19,6 +19,7 @@ O usuário trabalha com várias contas do Claude, uma de cada vez. Cada conversa
 2. Uma parte por vez; a próxima só começa depois de gravar a anterior. Ao fim da etapa, parar e resumir.
 3. Se a parte não couber com segurança na conversa, apenas registrar como "Próximo passo exato".
 4. 🔒 Só entra o que o usuário pediu. Melhorias achadas no caminho vão para "Pendências", sem implementar.
+5. Se o pedido puder ser sobre o jogo (código) ou sobre o sistema de trabalho (estas regras), perguntar uma vez, em uma linha.
 
 ## 3. Gravar (ordem fixa)
 1. 🔒 Sempre juntar na `main`, sem perguntar: o usuário já autorizou de forma permanente. Sem pull request e sem apagar arquivos (o app pede aprovação em janela e isso trava o andamento).
@@ -71,3 +72,4 @@ Ler cada arquivo alterado na versão do hash escolhido (`get_file_contents` com 
 
 ## 12. Mudanças nas regras
 - 17/12/2026: troca de contas reescrita (seções 1 a 12): trava com base, conferência da `main` antes de gravar, gravação alternativa, recuperação, aprovação e "Estável". Motivo: análise de riscos do sistema de várias contas, pedida pelo usuário.
+- 18/12/2026: regra 2.5 (perguntar uma vez se o pedido for sobre o código ou sobre as regras). Motivo: um pedido sobre o sistema de contas foi entendido como pedido sobre o jogo. O sistema completo está descrito no documento `variascontas.md` (com o usuário, fora do repositório).
