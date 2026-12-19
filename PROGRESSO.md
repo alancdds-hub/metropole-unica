@@ -1,14 +1,15 @@
 # Metrópole Única: progresso
 
-As regras de trabalho estão em `REGRAS.md`, o desenho do jogo em `GDD.md` e a ordem das etapas em `ROADMAP.md`.
+Regras de trabalho e de troca de contas: `REGRAS.md` (ler primeiro). Desenho do jogo: `GDD.md`. Ordem das etapas: `ROADMAP.md`. Mapa dos arquivos: `metropole/MAPA.md`.
 
-## Em andamento
-**Etapa S, segurança do código** (17/12/2026, pedida pelo usuário depois da análise de riscos). Commit anterior (para voltar): `239e8e6`. Se esta seção tiver mais de 3 horas e nenhum commit novo, a conversa foi abandonada: continue pela primeira parte sem [x].
-- [ ] S1: laço de desenho à prova de erro, erro visível na tela, three.js reserva, testes automáticos em `teste/`.
-- [ ] S2: desempenho: recriar a cidade só quando muda, casas simples quando longe, efeitos e sombras desligam sozinhos se o jogo ficar lento.
-- [ ] S3: salvamento seguro (`js/salvar.js`): abre a cidade salva, autosave, backup, versão, exportar e importar.
-- [ ] S4: regras e documentos novos (REGRAS, README, GDD, ROADMAP).
-Depois da S4, apagar esta seção e seguir com a "Próxima etapa".
+## Em andamento (trava)
+Nenhuma. Formato: **parte** · base `hash` · arquivos que vai mexer · data. Quem assume uma trava aberta segue a seção 5 do `REGRAS.md`.
+
+## Próximo passo exato
+Etapa 03d, parte 3 (residenciais altos e comércio), em `js/predios.js`, no mesmo esquema das casas (`CASAS`, `casa`, chamada em `build` de `mundo3d.js`, onde hoje os níveis 2 e 3 de `t==1` e o `t==2` são caixas simples). Antes de criar nomes novos, procurá-los em todos os arquivos.
+
+## Estável (último estado que o usuário aprovou jogando)
+Nenhum aprovado ainda. Último commit de código que carregou sem erros nos testes: `239e8e6`.
 
 ## A testar pelo usuário
 Marque [x] quando aprovar; o Claude anota aqui tudo o que pedir para testar.
@@ -16,8 +17,12 @@ Marque [x] quando aprovar; o Claude anota aqui tudo o que pedir para testar.
 - [ ] 03b: aprovar o estilo de `metropole/amostra.html`.
 - [ ] 03c ruas 3D e 03d casas: abrir `metropole/index.html`, conferir ruas e casas e ver se roda fluido numa cidade grande.
 
+## Pedidos do usuário
+- 17/12/2026: construções e terreno com muita cara de IA; quer mais detalhes e variações.
+- 18/12/2026: quer o sistema de troca de contas (`REGRAS.md` e `PROGRESSO.md`) reutilizável em outros jogos; pediu o documento `variascontas.md`.
+
 ## Como voltar atrás
-Para desfazer uma etapa: ler cada arquivo alterado no "commit anterior" (`get_file_contents` com `ref` = hash) e regravar todos na `main` num único commit, anotando aqui "reverte etapa X".
+Ver `REGRAS.md`, seção 11.
 
 ## Estado do projeto
 Jogo de construção de uma cidade única e enorme (256x256), em 3D com three.js r128, futurista, inspirado no gênero SimCity, com nome e visual próprios. Usuário joga no computador, abrindo `metropole/index.html` no navegador (precisa de internet).
@@ -49,11 +54,13 @@ Teste: `npm i three@0.128.0 playwright`, Chromium em `/opt/pw-browsers` (`execut
 - O usuário ainda precisa aprovar o estilo da `metropole/amostra.html` e confirmar se a 03a roda bem.
 - O brilho (bloom) da 03a em `luz.js` estoura as janelas à noite. Na amostra o passe foi suavizado (corte 0.6, intensidade 1.5, raio 9).
 - Em `controles.js`, `frame` ainda calcula luz e céu que `rd.render` substitui em seguida. Juntar tudo em `luz.js` numa próxima mexida.
+- Análise de riscos do código (17/12/2026), **só registrada, nada foi mudado no jogo**: o laço `frame` não tem try/catch (uma exceção congela o desenho); `tick` marca `redo=1` sempre e `build()` refaz a cidade toda a cada passo; o corte por câmera está desligado e uma cidade de teste com 13,5 mil casas desenha cerca de 21,8 milhões de triângulos por quadro; o jogo sempre abre num mapa novo e "Salvar" sem backup nem versão pode apagar a cidade salva; o catálogo `B` é salvo por índice. Fazer só se o usuário pedir (ou na etapa 10).
 - Branches antigas sem uso (podem ser apagadas): `limpeza-cidade`, `etapa-02-limpeza-grafica`, `etapa-03b-quadra`, `etapa-03c-ruas`.
-- Conector do GitHub: o app "Claude Github MCP Connector" precisa estar instalado na conta `alancdds-hub` para o Claude gravar.
+- Conector do GitHub: o app "Claude Github MCP Connector" precisa estar instalado na conta `alancdds-hub` para o Claude gravar. Marcar "sempre permitir" nas ferramentas de gravação do conector evita a janela de aprovação que expira.
 
 ## Histórico de etapas concluídas
-- **03d parte 2, casas** (17/12/2026). Novo `js/predios.js`. Commit anterior (para voltar): `3c7bb66`.
+- **Docs: troca de contas** (18/12/2026). `REGRAS.md` reescrito; `PROGRESSO.md` ganhou trava, estável, a testar e pedidos. Commit anterior (para voltar): `239e8e6` (o `0766dbe` só tinha um plano descartado).
+- **03d parte 2, casas** (17/12/2026). Novo `js/predios.js`. Commit anterior: `3c7bb66`.
 - **03c, ruas em 3D** (17/12/2026). Novo `js/ruas.js`. Commit anterior: `351fe80`.
 - **03b, quadra de amostra** (17/12/2026). `metropole/amostra.html` e `js/amostra.js`. Commit anterior: `383fc71`.
 - **03a, luz e efeitos** (17/12/2026). `js/luz.js`. Commit anterior: `3aeb0f4`.
